@@ -1,4 +1,5 @@
 #!/bin/bash
+# shellcheck disable=2329
 ###############################################################################
 ##
 # FILE:		miniDB
@@ -271,6 +272,7 @@ printf '%q %s\n' "$(basename "$1")" '--transactional --table creationTimes --que
 
 sedWrapper()
 {
+    local IFS=$' \t\n'
     ${DEBUG:+env VERBOSE_IFS="${VERBOSE_IFS-newline}" ECHOTRACE_IFS="${ECHOTRACE_IFS-newline}" debugcommand --module sed --} sed "$@"
 }
 
